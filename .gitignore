@@ -1,0 +1,44 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+verification/
+.git/
+.hvigor/
+.idea/
+oh_modules/
+build/
+artifacts/
+local.properties
+.env
+.env.*
+*.p12
+*.pfx
+*.p7b
+*.cer
+*.pem
+*.key
+*.jks
+*.keystore
+*.hap
+*.hsp
+*.app
+# Generated aliases and duplicate web builds
+/Cramizi离线刷题.html
+/Cramizi-网页分享包.zip
+/app/*.html
+/app/sw.js
+/app/发布说明.txt
+/app/vocab/*.html
+/app/vocab/sw.js
+/app/vocab/词汇模块源码.zip
+/harmonyos/entry/src/main/resources/rawfile/词汇模块源码.zip
+/harmonyos/entry/src/main/resources/rawfile/vocab/词汇模块源码.zip
+# User learning backups
+Cramizi复习进度-*.json
+Cramizi词汇备份-*.json
+.DS_Store
+Thumbs.db
+
+# Rebuild the native embedded pages with build_single.py and sync_harmony.py.
+/harmonyos/entry/src/main/resources/rawfile/

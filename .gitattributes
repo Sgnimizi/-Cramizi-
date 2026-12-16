@@ -1,0 +1,16 @@
+* text=auto
+*.html text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.json5 text eol=lf
+*.ets text eol=lf
+*.ts text eol=lf
+*.md text eol=lf
+
+# Preserve upstream notices and CSV line endings without style-only edits.
+THIRD_PARTY_NOTICES.txt -whitespace
+**/第三方许可.txt -whitespace
+*.csv -whitespace
