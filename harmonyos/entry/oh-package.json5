@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "2.0.3",
+  "description": "Cramizi 离线复习",
+  "main": "",
+  "author": "Sgnimizi",
+  "license": "MIT",
+  "dependencies": {}
+}
