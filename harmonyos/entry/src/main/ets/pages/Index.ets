@@ -28,7 +28,7 @@ class StudyBridge {
   }
 
   private fileFor(key: string): string {
-    if (!['zhixu-ai-v1', 'zhixu-welcomed', 'cramizi-review-c-v1', 'cramizi-review-ai-v1', 'cramizi-review-settings', 'cramizi-vocab-v1', 'zhixu-review-c-v1', 'zhixu-review-ai-v1', 'zhixu-review-settings', 'zhixu-vocab-v1'].includes(key)) {
+    if (!['zhixu-ai-v1', 'zhixu-welcomed', 'cramizi-review-c-v1', 'cramizi-review-ai-v1', 'cramizi-review-settings', 'cramizi-vocab-v1', 'zhixu-review-psych-v1', 'zhixu-review-ethics-v1', 'zhixu-review-c-v1', 'zhixu-review-ai-v1', 'zhixu-review-settings', 'zhixu-vocab-v1'].includes(key)) {
       throw new Error('Unsupported storage key');
     }
     return this.context.filesDir + '/' + key + '.json';

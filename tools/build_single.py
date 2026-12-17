@@ -44,9 +44,10 @@ def main():
     .topbar{height:auto}.topinner{min-height:76px}.page{max-width:1032px}
     #boot-status{max-width:720px;margin:20vh auto;padding:24px;text-align:center;color:#315b4d}
     .vocab-footer .text-btn{font-size:11px;min-height:30px;padding:0}
-    @media(max-width:650px){.topinner{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 16px}.brand{font-size:18px}.brand-logo{width:32px;height:32px}.header-end{grid-column:2;grid-row:1;margin:0}.courses{grid-row:2;grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}.course,.topinner .courses .course{padding:8px 5px;font-size:13px;text-align:center}.page{padding:24px 16px 40px}.page-top h1{font-size:24px}.eyebrow{display:none}.vocab-page .tabs{gap:18px}}
+    @media(max-width:650px){.topinner{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 16px}.brand{font-size:18px}.brand-logo{width:32px;height:32px}.header-end{grid-column:2;grid-row:1;margin:0}.courses{grid-row:2;grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.course,.topinner .courses .course{padding:8px 5px;font-size:13px;text-align:center}.page{padding:24px 16px 40px}.page-top h1{font-size:24px}.eyebrow{display:none}.vocab-page .tabs{gap:18px}}
     '''
-    head='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d4ecd6"><title>Cramizi · 离线复习</title><meta name="description" content="C语言377题、人工智能510题、4976词词库。知识点、错题、背词、听写与拍照识别，一份HTML离线使用。"><link rel="icon" href="'+logo+'"><style>'+style+'</style></head><body>'
+    style+='\n.scan-question{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0;background:white}.scan-answer{display:block;max-width:100%;height:auto;max-height:90px;margin:10px 0;background:white}.scan-title{font-size:18px!important}.courses{flex-wrap:wrap}.topinner{gap:18px}.course{white-space:nowrap;padding:6px 10px}@media(max-width:650px){.course,.topinner .courses .course{font-size:12px;padding:8px 2px}}\n'
+    head='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d4ecd6"><title>Cramizi · 离线复习</title><meta name="description" content="C语言、人工智能、心理、思法题库与英语词汇。知识点、错题、背词、听写与拍照识别，一份HTML离线使用。"><link rel="icon" href="'+logo+'"><style>'+style+'</style></head><body>'
     body='<div id="app"><div id="boot-status" role="status">正在打开 Cramizi…</div></div><dialog id="settings" aria-label="复习设置"></dialog><dialog id="modal" aria-label="词汇设置与详情"></dialog><div id="toast" role="status" aria-live="polite"></div>'
     body+='<input id="backup-input" type="file" accept=".json,application/json" hidden><input id="import-file" type="file" accept=".csv,.tsv,.txt,.json,.xlsx,.docx" hidden><input id="photo-file" type="file" accept="image/*" capture="environment" hidden><input id="restore-file" type="file" accept=".json" hidden>'
     body+='<script id="brand-logo-data" type="text/plain">'+logo+'</script><script id="review-banks" type="application/json"></script><script id="vocab-seed" type="application/json"></script>'
@@ -69,7 +70,7 @@ def main():
     for path in [APP/'sw.js',APP/'vocab/sw.js']:path.write_text(retirement,encoding='utf-8')
     with zipfile.ZipFile(ROOT/'Cramizi-网页分享包.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(delivery,delivery.name)
-    report={'singleFile':str(public_file),'bytes':len(html.encode('utf-8')),'cQuestions':377,'aiQuestions':510,'vocabulary':4976,'embeddedOCR':True,'lazyModels':True,'externalStartupResources':0}
+    report={'singleFile':str(public_file),'bytes':len(html.encode('utf-8')),'cQuestions':377,'aiQuestions':510,'psychologyQuestions':1592,'ethicsQuestions':1450,'vocabulary':4976,'embeddedOCR':True,'lazyModels':True,'externalStartupResources':0}
     (ROOT/'verification/single-build.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print('Built ONE offline HTML:',len(html.encode('utf-8')),'bytes;',len(assets),'embedded resources. No adjacent files needed.')
 

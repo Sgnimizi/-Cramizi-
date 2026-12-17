@@ -16,7 +16,10 @@ def main():
     topics=[dict(id=t['id'],title=t['title'],summary=t['memory'],rules=[t['core']],pitfall=t['trap'],code='',check='能用自己的话说出这个知识点，再辨认它的易错项吗？',checkAnswer=t['core'],pages=[],questionIds=[q['id'] for q in aiq if q.get('concept')==t['id']]) for t in ai['concepts']]
     ai_normalized=dict(id='cramizi-ai-'+ai['sourceSha256'],title='人工智能期末复习',questions=aiq,chapters=[dict(id=f'ai{i}',title=f'第{i}套原卷',group='papers',count=sum(q['paper']==i for q in aiq)) for i in range(1,11)],topics=topics,sourceLinks=[dict(title='原题库',href='materials/人工智能基础-十卷题库合集-含答案与解析.docx')])
     c['sourceLinks']=[dict(title='345题合订本',href='materials/'+c['sources'][0]['name']),dict(title='知识点PDF',href='materials/'+c['sources'][1]['name']),dict(title='期末试卷PDF',href='materials/'+c['sources'][2]['name'])]
-    banks={'c':c,'ai':ai_normalized};src=ROOT/'src/review'
+    banks={'c':c,'ai':ai_normalized}
+    for subject in ['psych','ethics']:
+        banks[subject]=json.loads((ROOT/'data'/f'{subject}-bank.json').read_text(encoding='utf-8'))
+    src=ROOT/'src/review'
     html=(src/'index.html').read_text(encoding='utf-8')
     for k,value in {'STYLE':(src/'style.css').read_text(encoding='utf-8'),'BANK':json.dumps(banks,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),'ENGINE':(src/'engine.js').read_text(encoding='utf-8'),'APP':(src/'app.js').read_text(encoding='utf-8')}.items():html=html.replace('/*__'+k+'__*/',value)
     html=html.replace('/*__NATIVE__*/',(src/'native-runtime.js').read_text(encoding='utf-8'))
@@ -39,7 +42,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r}).catch(()=>caches.match(e.request)));});
 """
     (APP/'sw.js').write_text(sw.replace('__REV__',rev).replace('__ASSETS__',json.dumps(assets,ensure_ascii=False)),encoding='utf-8')
-    manifest=dict(name='Cramizi · 期末复习',short_name='Cramizi',id='./',start_url='./#/c/practice',scope='./',display='standalone',background_color='#f7f8fa',theme_color='#d4ecd6',lang='zh-CN',description='Cram（突击复习）+ mizi（你的尾巴）：C语言、人工智能与英语词汇学习',icons=[dict(src=f'icon-{n}.png',sizes=f'{n}x{n}',type='image/png') for n in [192,512]])
+    manifest=dict(name='Cramizi · 期末复习',short_name='Cramizi',id='./',start_url='./#/c/practice',scope='./',display='standalone',background_color='#f7f8fa',theme_color='#d4ecd6',lang='zh-CN',description='Cram（突击复习）+ mizi（你的尾巴）：C语言、人工智能、心理、思法与英语词汇学习',icons=[dict(src=f'icon-{n}.png',sizes=f'{n}x{n}',type='image/png') for n in [192,512]])
     (APP/'manifest.webmanifest').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     (APP/'发布说明.txt').write_text('Cramizi 网页版发布包\n\n入口文件：index.html\n\n将本目录内全部文件一并上传到任意支持静态网站的 HTTPS 托管服务，然后分享首页链接即可。不要只上传 index.html；词汇模块、离线词典、OCR 模型、题库和图片都随包提供。\n\n首次访问需要联网加载页面并完成离线缓存，之后可离线使用。每个人的练习进度保存在自己的浏览器或设备中，不会自动在不同设备间同步。\n',encoding='utf-8')
     assert hashlib.sha256(ai_path.read_bytes()).hexdigest()==before

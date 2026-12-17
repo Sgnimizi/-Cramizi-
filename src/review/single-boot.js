@@ -9,13 +9,13 @@
   let mounted=null,kind='';
   function show(){
    const next=location.hash.startsWith('#/vocab/')?'vocab':'review';
-   document.title='Cramizi · '+(next==='vocab'?'英语词汇与听写':location.hash.startsWith('#/ai/')?'人工智能复习':'C语言复习');
+   document.title='Cramizi · '+(next==='vocab'?'英语词汇与听写':({'c':'C语言复习','ai':'人工智能复习','psych':'心理复习','ethics':'思法复习'}[location.hash.split('/')[1]]||'Cramizi复习'));
    if(next===kind)return;
    if(mounted)mounted.dispose();
    document.getElementById('toast').classList.remove('show');
    root.replaceChildren();kind=next;
    mounted=next==='vocab'?window.mountCramiziVocab():window.mountCramiziReview();
-   document.title='Cramizi · '+(next==='vocab'?'英语词汇与听写':location.hash.startsWith('#/ai/')?'人工智能复习':'C语言复习');
+   document.title='Cramizi · '+(next==='vocab'?'英语词汇与听写':({'c':'C语言复习','ai':'人工智能复习','psych':'心理复习','ethics':'思法复习'}[location.hash.split('/')[1]]||'Cramizi复习'));
   }
   window.addEventListener('hashchange',show);
   show();

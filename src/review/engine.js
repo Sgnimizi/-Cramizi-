@@ -33,7 +33,7 @@ const ReviewEngine=(()=>{
     const a=value.active;
     if(a&&Array.isArray(a.ids)&&a.ids.length>0&&a.ids.length<=1000&&a.ids.every(id=>Q.has(id))&&Number.isInteger(a.index)&&a.index>=0&&a.index<a.ids.length){
       const ids=[...new Set(a.ids)],selected={},revealed={},results={};
-      for(const id of ids){const q=Q.get(id);if(q.options.some(o=>o.key===a.selected?.[id]))selected[id]=a.selected[id];if(a.revealed?.[id]===true)revealed[id]=true;const r=a.results?.[id];if(r&&typeof r.correct==='boolean'&&typeof r.self==='boolean'&&Number.isInteger(r.attempt)&&r.attempt===s.records[id]?.attempts){results[id]={correct:r.correct,self:r.self,attempt:r.attempt};revealed[id]=true}}
+      for(const id of ids){const q=Q.get(id);const pick=String(a.selected?.[id]||'');if(q.type==='multi'?/^[A-F]+$/.test(pick)&&[...pick].every(k=>q.options.some(o=>o.key===k)):q.options.some(o=>o.key===pick))selected[id]=pick;if(a.revealed?.[id]===true)revealed[id]=true;const r=a.results?.[id];if(r&&typeof r.correct==='boolean'&&typeof r.self==='boolean'&&Number.isInteger(r.attempt)&&r.attempt===s.records[id]?.attempts){results[id]={correct:r.correct,self:r.self,attempt:r.attempt};revealed[id]=true}}
       s.active={title:String(a.title||'练习').slice(0,100),ids,index:Math.min(a.index,ids.length-1),selected,revealed,results};
     }
     const summary=value.summary;
