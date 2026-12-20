@@ -4,7 +4,7 @@ const FIELDS=['book','unit','type','english','meaning','pos','phonetic','example
 const norm=s=>String(s??'').normalize('NFKC').replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').trim().replace(/\s+/g,' ').toLowerCase();
 const zh=s=>norm(s).replace(/\b(?:adj|adv|vt|vi|n|v|prep|pron|conj|int)\./g,'').replace(/[\s，,。.;；、:：()（）]/g,'');
 function withoutPartOfSpeech(entry){
- const marker=String.raw`(?:adj|adv|vt|vi|verb|noun|prep|pron|conj|interj|int|aux|art|num|det|modal|abbr|phr|n|v|a)\.`;
+ const marker=String.raw`(?:adj|adv|ad|vt|vi|verb|noun|prep|pron|conj|interj|int|aux|art|num|det|modal|abbr|phr|n|v|a)\.`;
  const prefix=new RegExp('^\\s*(?:[（(]\\s*'+marker+'(?:\\s*[/,&]\\s*'+marker+')*\\s*[）)]|'+marker+'(?:\\s*[/,&]\\s*'+marker+')*)\\s*','i');
  const meaning=String(entry.meaning||'').split(/([；;\n])/).map(part=>{let previous;do{previous=part;part=part.replace(prefix,'')}while(part!==previous);return part}).join('');
  return {...entry,pos:'',meaning};
