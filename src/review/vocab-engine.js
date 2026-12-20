@@ -3,6 +3,12 @@ const VocabEngine=(()=>{
 const FIELDS=['book','unit','type','english','meaning','pos','phonetic','example','example_translation','accepted_answers','mnemonic','collocations'];
 const norm=s=>String(s??'').normalize('NFKC').replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').trim().replace(/\s+/g,' ').toLowerCase();
 const zh=s=>norm(s).replace(/\b(?:adj|adv|vt|vi|n|v|prep|pron|conj|int)\./g,'').replace(/[\s，,。.;；、:：()（）]/g,'');
+function withoutPartOfSpeech(entry){
+ const marker=String.raw`(?:adj|adv|vt|vi|verb|noun|prep|pron|conj|interj|int|aux|art|num|det|modal|abbr|phr|n|v|a)\.`;
+ const prefix=new RegExp('^\\s*(?:[（(]\\s*'+marker+'(?:\\s*[/,&]\\s*'+marker+')*\\s*[）)]|'+marker+'(?:\\s*[/,&]\\s*'+marker+')*)\\s*','i');
+ const meaning=String(entry.meaning||'').split(/([；;\n])/).map(part=>{let previous;do{previous=part;part=part.replace(prefix,'')}while(part!==previous);return part}).join('');
+ return {...entry,pos:'',meaning};
+}
 function idOf(e){let h=2166136261;for(const c of [e.book,e.unit,norm(e.english)].join('\u001f'))h=Math.imul(h^c.charCodeAt(0),16777619);return'vw-'+(h>>>0).toString(36)}
 const cleanEntry=(v,defaults={})=>{const e={};for(const k of FIELDS)e[k]=String(v?.[k]??defaults[k]??'').trim().slice(0,k==='english'?250:k==='meaning'?2000:4000);e.english=e.english.replace(/^[“”"\s]+|[“”"\s]+$/g,'');e.book=e.book||'我的词书';e.unit=e.unit||'Unit 1';e.type=['word','phrase'].includes(e.type)?e.type:/\s/.test(e.english)?'phrase':'word';e.id=idOf(e);if(v?.source)e.source=String(v.source).slice(0,200);return e};
 const headerMap={book:'book','词书':'book','词库':'book',unit:'unit','单元':'unit','词表':'unit',type:'type','类型':'type',english:'english',word:'english',name:'english','英文':'english','单词':'english','词汇':'english',meaning:'meaning',translation:'meaning',trans:'meaning','中文':'meaning','释义':'meaning','词义':'meaning',pos:'pos','词性':'pos',phonetic:'phonetic','音标':'phonetic',example:'example','例句':'example',example_translation:'example_translation','例句译文':'example_translation',accepted_answers:'accepted_answers','可接受答案':'accepted_answers',mnemonic:'mnemonic','助记':'mnemonic',collocations:'collocations','搭配':'collocations'};
@@ -73,6 +79,6 @@ function choose(entries,s,count){const due=entries.filter(e=>{const r=record(s,e
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function choices(entry,pool){const ds=shuffle(pool.filter(e=>e.id!==entry.id&&e.meaning!==entry.meaning)).slice(0,3);return shuffle([entry,...ds]).map(e=>({id:e.id,meaning:e.meaning}))}
 function csv(entries){const safe=s=>{s=String(s??'');if(/^[=+@]/.test(s))s="'"+s;return'"'+s.replaceAll('"','""')+'"'};return'\ufeff'+[FIELDS.join(','),...entries.map(e=>FIELDS.map(k=>safe(e[k])).join(','))].join('\r\n')}
-return{FIELDS,norm,zh,cleanEntry,idOf,identity,valid,parseText,rowsToEntries,splitDelimited,dedupe,answerMatch,numberedAnswers,day,add,record,grade,fresh,cleanState,choose,shuffle,choices,csv};
+return{FIELDS,norm,zh,withoutPartOfSpeech,cleanEntry,idOf,identity,valid,parseText,rowsToEntries,splitDelimited,dedupe,answerMatch,numberedAnswers,day,add,record,grade,fresh,cleanState,choose,shuffle,choices,csv};
 })();
 if(typeof module!=='undefined')module.exports=VocabEngine;

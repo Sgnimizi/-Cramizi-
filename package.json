@@ -1,6 +1,6 @@
 {
   "name": "cramizi",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "private": true,
   "license": "MIT",
   "description": "Cramizi学习工具：原创源码MIT；完整内嵌版本含GPL组件，见LICENSES和THIRD_PARTY_NOTICES.txt",
@@ -9,7 +9,8 @@
     "test": "node tools/test_engine.cjs && node tools/test_single.cjs",
     "test:features": "node tools/test_single_features.cjs",
     "test:subjects": "node tools/test_subjects.cjs",
-    "test:import": "node tools/test_import_cleanup.cjs"
+    "test:import": "node tools/test_import_cleanup.cjs",
+    "test:study": "node tools/test_study_layout.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
