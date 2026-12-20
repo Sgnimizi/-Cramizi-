@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.zhixu.study",
     "vendor": "Cramizi",
-    "versionCode": 204,
-    "versionName": "2.0.4",
+    "versionCode": 205,
+    "versionName": "2.0.5",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }
